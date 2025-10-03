@@ -1,0 +1,272 @@
+/* Perfil.css - Interfaz de perfil de usuario */
+
+/* Container principal */
+.perfil-container {
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  padding: 20px;
+  padding-top: 100px;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
+}
+
+.perfil-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 0;
+  padding-bottom: 40px;
+}
+
+/* Header del perfil */
+.perfil-header {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.perfil-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+/* Tarjeta principal */
+.perfil-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 40px;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+/* Sección del avatar */
+.perfil-avatar-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.perfil-avatar {
+  position: relative;
+  display: inline-block;
+}
+
+.perfil-avatar i {
+  font-size: 100px;
+  color: #d1d5db;
+  display: block;
+}
+
+.avatar-edit-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid white;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.avatar-edit-btn:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+}
+
+/* Grid de información */
+.perfil-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  text-align: left;
+}
+
+.perfil-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  text-align: left;
+}
+
+/* Campos de información */
+.info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.info-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+  letter-spacing: 0.025em;
+  text-align: left;
+}
+
+.info-value {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Estados de carga y error */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loading-spinner p {
+  margin-top: 16px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.error-message {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.error-message .alert {
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.error-message .alert i {
+  font-size: 20px;
+}
+
+/* Spinner personalizado */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .perfil-container {
+    padding: 15px;
+  }
+
+  .perfil-content {
+    padding-top: 10px;
+  }
+
+  .perfil-title {
+    font-size: 24px;
+  }
+
+  .perfil-card {
+    padding: 30px 20px;
+    border-radius: 16px;
+  }
+
+  .perfil-info-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .perfil-info-column {
+    gap: 20px;
+  }
+
+  .perfil-avatar i {
+    font-size: 80px;
+  }
+
+  .avatar-edit-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .perfil-card {
+    padding: 25px 15px;
+  }
+
+  .perfil-title {
+    font-size: 22px;
+  }
+
+  .info-label {
+    font-size: 13px;
+  }
+
+  .info-value {
+    font-size: 15px;
+  }
+
+  .perfil-avatar i {
+    font-size: 70px;
+  }
+
+  .perfil-info-column {
+    gap: 18px;
+  }
+}
+
+/* Animaciones */
+.perfil-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mejoras de accesibilidad */
+.info-field:focus-within .info-label {
+  color: #3b82f6;
+}
+
+.avatar-edit-btn:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Responsivo */
+@media (max-width: 576px) {
+  .perfil-container {
+    padding-top: 80px;
+  }
+}
+
+/* Estilos para el header ya incluido */
+body.perfil-page {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}

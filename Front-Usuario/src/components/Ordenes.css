@@ -1,0 +1,22 @@
+/* Ordenes.css - Estilos para el componente de órdenes */
+
+/* Container principal para compensar el header fijo */
+.ordenes-wrapper {
+  padding-top: 100px;
+  padding-bottom: 40px;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* Ajustar el contenedor fluido */
+.ordenes-wrapper .container-fluid {
+  margin-top: 0 !important;
+}
+
+/* Responsivo */
+@media (max-width: 576px) {
+  .ordenes-wrapper {
+    padding-top: 80px;
+    min-height: 100vh;
+  }
+}

@@ -1,0 +1,347 @@
+/* Header.css - Navbar personalizado con Bootstrap */
+
+/* Navbar principal */
+.navbar-custom {
+  background: #3b82f6 !important; /* Color azul sólido */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 16px 0;
+  min-height: 50px;
+  width: 100vw !important;
+  position: fixed !important; /* Fijo en la parte superior */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030; /* Por encima de otros elementos */
+  margin: 0 !important;
+}
+
+/* Asegurar que el container ocupe todo el ancho */
+.navbar-custom .container-fluid {
+  max-width: 100% !important;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin: 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 24px;
+  color: white !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.brand-text {
+  background: linear-gradient(45deg, #ffffff, #f8f9ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+/* Botón hamburguesa personalizado */
+.custom-toggler {
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 1px;
+  transition: all 0.3s ease;
+}
+
+.custom-toggler:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+.custom-toggler:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Iconos del botón hamburguesa */
+.custom-toggler-icon {
+  display: flex;
+  flex-direction: column;
+  width: 24px;
+  height: 18px;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.custom-toggler-icon span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Animación del botón hamburguesa */
+.navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Botón hamburguesa para menú de usuario */
+.hamburger-menu-btn {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px);
+}
+
+.hamburger-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hamburger-menu-btn:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Icono hamburguesa del menú de usuario */
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  width: 20px;
+  height: 15px;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.hamburger-icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: white;
+  border-radius: 1px;
+  transition: all 0.3s ease;
+}
+
+/* Animación del icono hamburguesa cuando está activo */
+.dropdown.show .hamburger-icon span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.dropdown.show .hamburger-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.dropdown.show .hamburger-icon span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Dropdown menu */
+.user-dropdown {
+  background: white;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 12px 0;
+  margin-top: 8px;
+  min-width: 200px;
+  animation: fadeInScale 0.2s ease-out;
+  /* Posicionar el dropdown más hacia la izquierda */
+  right: 10px !important;
+  left: auto !important;
+  transform: translateX(-60px) !important;
+}
+
+/* Asegurar que el dropdown esté bien posicionado */
+.nav-item.dropdown {
+  position: relative;
+}
+
+.dropdown-menu-end {
+  --bs-position: absolute;
+  right: 0;
+  left: auto;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #4a5568;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  color: #2d3748;
+  transform: translateX(4px);
+}
+
+.dropdown-item i {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Elemento de logout */
+.logout-item {
+  color: #e53e3e !important;
+}
+
+.logout-item:hover {
+  background: linear-gradient(135deg, #fed7d7 0%, #fbb6ce 100%);
+  color: #c53030 !important;
+}
+
+/* Divider */
+.dropdown-divider {
+  margin: 8px 0;
+  border-color: #e2e8f0;
+}
+
+/* Responsivo */
+@media (max-width: 991px) {
+  .navbar-nav {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .hamburger-menu-btn {
+    margin: 0 16px !important;
+    align-self: center;
+  }
+
+  .user-dropdown {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 12px;
+    margin-left: -50px; /* Mover más hacia la izquierda en móvil */
+    margin-right: 16px;
+  }
+
+  .dropdown-item {
+    color: white;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .logout-item {
+    color: #fed7d7 !important;
+  }
+
+  .logout-item:hover {
+    background: rgba(229, 62, 62, 0.2);
+    color: #fbb6ce !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-custom {
+    padding: 8px 0;
+    min-height: 60px;
+  }
+
+  .brand-text {
+    font-size: 20px;
+  }
+
+  .hamburger-menu-btn {
+    padding: 8px 10px !important;
+  }
+
+  .hamburger-icon {
+    width: 18px;
+    height: 13px;
+  }
+}
+
+/* Compensar el header fijo solo para páginas con contenido normal */
+body:not(.auth-page) {
+  padding-top: 80px !important; /* Altura del header */
+  margin: 0;
+}
+
+.App {
+  padding-top: 0 !important;
+  margin: 0;
+  width: 100%;
+}
+
+/* Ajustar el container principal */
+#root {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+}
+
+/* Mejoras para accesibilidad */
+.dropdown-item:focus {
+  outline: 2px solid #4299e1;
+  outline-offset: -2px;
+}
+
+.custom-toggler:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* Estilos para botones del dropdown */
+.dropdown-item {
+  background: none !important;
+  border: none !important;
+  width: 100% !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+
+.dropdown-item:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Responsivo para header fijo */
+@media (max-width: 576px) {
+  body:not(.auth-page) {
+    padding-top: 60px !important; /* Altura menor en móviles */
+  }
+
+  .navbar-custom .container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
